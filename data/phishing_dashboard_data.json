@@ -1,0 +1,654 @@
+{
+  "final_summary": [
+    {
+      "item": "total_clean_data",
+      "value": "9999"
+    },
+    {
+      "item": "phishing_count",
+      "value": "4999"
+    },
+    {
+      "item": "legitimate_count",
+      "value": "5000"
+    },
+    {
+      "item": "phishing_avg_url_length",
+      "value": "46.0204"
+    },
+    {
+      "item": "legitimate_avg_url_length",
+      "value": "26.2072"
+    },
+    {
+      "item": "phishing_avg_digits",
+      "value": "4.5217"
+    },
+    {
+      "item": "legitimate_avg_digits",
+      "value": "0.0484"
+    },
+    {
+      "item": "phishing_avg_special_chars",
+      "value": "3.8248"
+    },
+    {
+      "item": "legitimate_avg_special_chars",
+      "value": "1.2332"
+    },
+    {
+      "item": "q3_long_url_finding",
+      "value": "Long URL group contained more phishing URLs than legitimate URLs based on Q3 threshold."
+    },
+    {
+      "item": "q3_many_digits_finding",
+      "value": "Many digits group contained more phishing URLs than legitimate URLs based on Q3 threshold."
+    },
+    {
+      "item": "q3_many_special_chars_finding",
+      "value": "Many special characters group contained more phishing URLs than legitimate URLs based on Q3 threshold."
+    },
+    {
+      "item": "cluster2_phishing_count",
+      "value": "123"
+    },
+    {
+      "item": "logistic_regression_accuracy",
+      "value": "0.994666666666667"
+    },
+    {
+      "item": "main_finding_1",
+      "value": "Phishing URLs showed higher average URL length, digit count, and special character count than legitimate URLs."
+    },
+    {
+      "item": "main_finding_2",
+      "value": "K-means separated a small group of structurally complex phishing URLs."
+    },
+    {
+      "item": "main_finding_3",
+      "value": "Logistic regression classified phishing and legitimate URLs with high accuracy."
+    }
+  ],
+  "model_result": [
+    {
+      "model_name": "Logistic Regression v2",
+      "train_count": 6999,
+      "test_count": 3000,
+      "accuracy": 0.9947
+    }
+  ],
+  "confusion_matrix": [
+    {
+      "actual": "0",
+      "predicted": "0",
+      "count": 1487
+    },
+    {
+      "actual": "1",
+      "predicted": "0",
+      "count": 15
+    },
+    {
+      "actual": "0",
+      "predicted": "1",
+      "count": 1
+    },
+    {
+      "actual": "1",
+      "predicted": "1",
+      "count": 1497
+    }
+  ],
+  "cluster_summary": [
+    {
+      "cluster": "1",
+      "label": "legitimate",
+      "count": 5000
+    },
+    {
+      "cluster": "2",
+      "label": "legitimate",
+      "count": 0
+    },
+    {
+      "cluster": "1",
+      "label": "phishing",
+      "count": 4876
+    },
+    {
+      "cluster": "2",
+      "label": "phishing",
+      "count": 123
+    }
+  ],
+  "rules_result": [
+    {
+      "rules": "{subdomain_group=normal_subdomains} => {label=phishing}",
+      "support": 0.0672,
+      "confidence": 1,
+      "lift": 2.0002,
+      "count": 672
+    },
+    {
+      "rules": "{digit_group=many_digits,subdomain_group=normal_subdomains} => {label=phishing}",
+      "support": 0.0329,
+      "confidence": 1,
+      "lift": 2.0002,
+      "count": 329
+    },
+    {
+      "rules": "{url_length_group=long_url,subdomain_group=normal_subdomains} => {label=phishing}",
+      "support": 0.0361,
+      "confidence": 1,
+      "lift": 2.0002,
+      "count": 361
+    },
+    {
+      "rules": "{special_char_group=many_special_chars,subdomain_group=normal_subdomains} => {label=phishing}",
+      "support": 0.0424,
+      "confidence": 1,
+      "lift": 2.0002,
+      "count": 424
+    },
+    {
+      "rules": "{special_char_group=normal_special_chars,subdomain_group=normal_subdomains} => {label=phishing}",
+      "support": 0.0248,
+      "confidence": 1,
+      "lift": 2.0002,
+      "count": 248
+    },
+    {
+      "rules": "{domain_length_group=normal_domain,subdomain_group=normal_subdomains} => {label=phishing}",
+      "support": 0.0625,
+      "confidence": 1,
+      "lift": 2.0002,
+      "count": 625
+    },
+    {
+      "rules": "{url_length_group=normal_url,subdomain_group=normal_subdomains} => {label=phishing}",
+      "support": 0.0311,
+      "confidence": 1,
+      "lift": 2.0002,
+      "count": 311
+    },
+    {
+      "rules": "{digit_group=normal_digits,subdomain_group=normal_subdomains} => {label=phishing}",
+      "support": 0.0343,
+      "confidence": 1,
+      "lift": 2.0002,
+      "count": 343
+    },
+    {
+      "rules": "{subdomain_group=normal_subdomains,obfuscation_group=no_obfuscation} => {label=phishing}",
+      "support": 0.0663,
+      "confidence": 1,
+      "lift": 2.0002,
+      "count": 663
+    },
+    {
+      "rules": "{subdomain_group=normal_subdomains,ip_group=no_ip} => {label=phishing}",
+      "support": 0.0672,
+      "confidence": 1,
+      "lift": 2.0002,
+      "count": 672
+    }
+  ],
+  "word_result": [
+    {
+      "word": "com",
+      "freq": 2688,
+      "label": "legitimate"
+    },
+    {
+      "word": "org",
+      "freq": 727,
+      "label": "legitimate"
+    },
+    {
+      "word": "net",
+      "freq": 145,
+      "label": "legitimate"
+    },
+    {
+      "word": "gov",
+      "freq": 104,
+      "label": "legitimate"
+    },
+    {
+      "word": "edu",
+      "freq": 89,
+      "label": "legitimate"
+    },
+    {
+      "word": "info",
+      "freq": 24,
+      "label": "legitimate"
+    },
+    {
+      "word": "mil",
+      "freq": 15,
+      "label": "legitimate"
+    },
+    {
+      "word": "app",
+      "freq": 6,
+      "label": "legitimate"
+    },
+    {
+      "word": "govt",
+      "freq": 6,
+      "label": "legitimate"
+    },
+    {
+      "word": "news",
+      "freq": 6,
+      "label": "legitimate"
+    },
+    {
+      "word": "biz",
+      "freq": 5,
+      "label": "legitimate"
+    },
+    {
+      "word": "cat",
+      "freq": 5,
+      "label": "legitimate"
+    },
+    {
+      "word": "city",
+      "freq": 5,
+      "label": "legitimate"
+    },
+    {
+      "word": "media",
+      "freq": 5,
+      "label": "legitimate"
+    },
+    {
+      "word": "museum",
+      "freq": 5,
+      "label": "legitimate"
+    },
+    {
+      "word": "online",
+      "freq": 5,
+      "label": "legitimate"
+    },
+    {
+      "word": "the",
+      "freq": 5,
+      "label": "legitimate"
+    },
+    {
+      "word": "project",
+      "freq": 4,
+      "label": "legitimate"
+    },
+    {
+      "word": "lib",
+      "freq": 4,
+      "label": "legitimate"
+    },
+    {
+      "word": "india",
+      "freq": 4,
+      "label": "legitimate"
+    },
+    {
+      "word": "health",
+      "freq": 4,
+      "label": "legitimate"
+    },
+    {
+      "word": "group",
+      "freq": 4,
+      "label": "legitimate"
+    },
+    {
+      "word": "cam",
+      "freq": 4,
+      "label": "legitimate"
+    },
+    {
+      "word": "bel",
+      "freq": 4,
+      "label": "legitimate"
+    },
+    {
+      "word": "rock",
+      "freq": 4,
+      "label": "legitimate"
+    },
+    {
+      "word": "army",
+      "freq": 3,
+      "label": "legitimate"
+    },
+    {
+      "word": "blog",
+      "freq": 3,
+      "label": "legitimate"
+    },
+    {
+      "word": "europe",
+      "freq": 3,
+      "label": "legitimate"
+    },
+    {
+      "word": "games",
+      "freq": 3,
+      "label": "legitimate"
+    },
+    {
+      "word": "history",
+      "freq": 3,
+      "label": "legitimate"
+    },
+    {
+      "word": "marines",
+      "freq": 3,
+      "label": "legitimate"
+    },
+    {
+      "word": "mobi",
+      "freq": 3,
+      "label": "legitimate"
+    },
+    {
+      "word": "research",
+      "freq": 3,
+      "label": "legitimate"
+    },
+    {
+      "word": "state",
+      "freq": 3,
+      "label": "legitimate"
+    },
+    {
+      "word": "tokyo",
+      "freq": 3,
+      "label": "legitimate"
+    },
+    {
+      "word": "upenn",
+      "freq": 3,
+      "label": "legitimate"
+    },
+    {
+      "word": "uwo",
+      "freq": 3,
+      "label": "legitimate"
+    },
+    {
+      "word": "abc",
+      "freq": 3,
+      "label": "legitimate"
+    },
+    {
+      "word": "academy",
+      "freq": 2,
+      "label": "legitimate"
+    },
+    {
+      "word": "afrc",
+      "freq": 2,
+      "label": "legitimate"
+    }
+  ],
+  "q3_values": [
+    {
+      "variable": "URLLength",
+      "q3_value": 35
+    },
+    {
+      "variable": "DomainLength",
+      "q3_value": 25
+    },
+    {
+      "variable": "NoOfDegitsInURL",
+      "q3_value": 1
+    },
+    {
+      "variable": "NoOfOtherSpecialCharsInURL",
+      "q3_value": 3
+    },
+    {
+      "variable": "NoOfSubDomain",
+      "q3_value": 1
+    }
+  ],
+  "clean_view_sample": [
+    {
+      "URL": "https://webdatasuperstore.com/?gra=7451111&amp;transaction_id=64465fb50327d4034608599d&amp;info1=584_161720&amp;fb=&amp;event=sale&amp;firstname=&amp;lastname=&amp;address=&amp;postcode=&amp;city=&amp;email=&amp;telephone=",
+      "URLLength": 222,
+      "DomainLength": 21,
+      "NoOfDegitsInURL": 37,
+      "NoOfOtherSpecialCharsInURL": 26,
+      "label": "phishing"
+    },
+    {
+      "URL": "https://www.skitaos.com",
+      "URLLength": 22,
+      "DomainLength": 15,
+      "NoOfDegitsInURL": 0,
+      "NoOfOtherSpecialCharsInURL": 1,
+      "label": "legitimate"
+    },
+    {
+      "URL": "https://s.id/dhl-pay",
+      "URLLength": 19,
+      "DomainLength": 4,
+      "NoOfDegitsInURL": 0,
+      "NoOfOtherSpecialCharsInURL": 3,
+      "label": "phishing"
+    },
+    {
+      "URL": "https://call.pagamentorapido.com/storage/env/post-online-checking/46e1b/?8273345",
+      "URLLength": 80,
+      "DomainLength": 24,
+      "NoOfDegitsInURL": 10,
+      "NoOfOtherSpecialCharsInURL": 9,
+      "label": "phishing"
+    },
+    {
+      "URL": "https://docs.google.com/presentation/d/e/2pacx-1vsb26xn_ssnttczbgnv3689ibsasvs2b-v4krutfjb72t_znavmndwni9bmwzealsc1i_nkiybzep7o/pub?start=false&loop=false&delayms=3000",
+      "URLLength": 167,
+      "DomainLength": 15,
+      "NoOfDegitsInURL": 19,
+      "NoOfOtherSpecialCharsInURL": 14,
+      "label": "phishing"
+    },
+    {
+      "URL": "http://www.bvgtt5.gq",
+      "URLLength": 19,
+      "DomainLength": 13,
+      "NoOfDegitsInURL": 1,
+      "NoOfOtherSpecialCharsInURL": 1,
+      "label": "phishing"
+    },
+    {
+      "URL": "http://www.financialmarket.org",
+      "URLLength": 29,
+      "DomainLength": 23,
+      "NoOfDegitsInURL": 0,
+      "NoOfOtherSpecialCharsInURL": 1,
+      "label": "phishing"
+    },
+    {
+      "URL": "https://www.q99fm.com",
+      "URLLength": 20,
+      "DomainLength": 13,
+      "NoOfDegitsInURL": 2,
+      "NoOfOtherSpecialCharsInURL": 1,
+      "label": "legitimate"
+    },
+    {
+      "URL": "http://mail.deliverylifesupport.com/public/dxf1nzip9xgt9fo650pcxgzkkqpfvb5y",
+      "URLLength": 75,
+      "DomainLength": 28,
+      "NoOfDegitsInURL": 7,
+      "NoOfOtherSpecialCharsInURL": 4,
+      "label": "phishing"
+    },
+    {
+      "URL": "http://reactbisitetoke.260mb.net/",
+      "URLLength": 32,
+      "DomainLength": 25,
+      "NoOfDegitsInURL": 3,
+      "NoOfOtherSpecialCharsInURL": 2,
+      "label": "phishing"
+    }
+  ],
+  "features_view_sample": [
+    {
+      "URL": "https://webdatasuperstore.com/?gra=7451111&amp;transaction_id=64465fb50327d4034608599d&amp;info1=584_161720&amp;fb=&amp;event=sale&amp;firstname=&amp;lastname=&amp;address=&amp;postcode=&amp;city=&amp;email=&amp;telephone=",
+      "URLLength": 222,
+      "DomainLength": 21,
+      "NoOfDegitsInURL": 37,
+      "NoOfOtherSpecialCharsInURL": 26,
+      "label": "phishing",
+      "url_length_group": "long_url",
+      "domain_length_group": "normal_domain",
+      "digit_group": "many_digits",
+      "special_char_group": "many_special_chars",
+      "subdomain_group": "normal_subdomains",
+      "ip_group": "no_ip",
+      "obfuscation_group": "no_obfuscation"
+    },
+    {
+      "URL": "https://www.skitaos.com",
+      "URLLength": 22,
+      "DomainLength": 15,
+      "NoOfDegitsInURL": 0,
+      "NoOfOtherSpecialCharsInURL": 1,
+      "label": "legitimate",
+      "url_length_group": "normal_url",
+      "domain_length_group": "normal_domain",
+      "digit_group": "normal_digits",
+      "special_char_group": "normal_special_chars",
+      "subdomain_group": "many_subdomains",
+      "ip_group": "no_ip",
+      "obfuscation_group": "no_obfuscation"
+    },
+    {
+      "URL": "https://s.id/dhl-pay",
+      "URLLength": 19,
+      "DomainLength": 4,
+      "NoOfDegitsInURL": 0,
+      "NoOfOtherSpecialCharsInURL": 3,
+      "label": "phishing",
+      "url_length_group": "normal_url",
+      "domain_length_group": "normal_domain",
+      "digit_group": "normal_digits",
+      "special_char_group": "many_special_chars",
+      "subdomain_group": "normal_subdomains",
+      "ip_group": "no_ip",
+      "obfuscation_group": "no_obfuscation"
+    },
+    {
+      "URL": "https://call.pagamentorapido.com/storage/env/post-online-checking/46e1b/?8273345",
+      "URLLength": 80,
+      "DomainLength": 24,
+      "NoOfDegitsInURL": 10,
+      "NoOfOtherSpecialCharsInURL": 9,
+      "label": "phishing",
+      "url_length_group": "long_url",
+      "domain_length_group": "normal_domain",
+      "digit_group": "many_digits",
+      "special_char_group": "many_special_chars",
+      "subdomain_group": "many_subdomains",
+      "ip_group": "no_ip",
+      "obfuscation_group": "no_obfuscation"
+    },
+    {
+      "URL": "https://docs.google.com/presentation/d/e/2pacx-1vsb26xn_ssnttczbgnv3689ibsasvs2b-v4krutfjb72t_znavmndwni9bmwzealsc1i_nkiybzep7o/pub?start=false&loop=false&delayms=3000",
+      "URLLength": 167,
+      "DomainLength": 15,
+      "NoOfDegitsInURL": 19,
+      "NoOfOtherSpecialCharsInURL": 14,
+      "label": "phishing",
+      "url_length_group": "long_url",
+      "domain_length_group": "normal_domain",
+      "digit_group": "many_digits",
+      "special_char_group": "many_special_chars",
+      "subdomain_group": "many_subdomains",
+      "ip_group": "no_ip",
+      "obfuscation_group": "no_obfuscation"
+    },
+    {
+      "URL": "http://www.bvgtt5.gq",
+      "URLLength": 19,
+      "DomainLength": 13,
+      "NoOfDegitsInURL": 1,
+      "NoOfOtherSpecialCharsInURL": 1,
+      "label": "phishing",
+      "url_length_group": "normal_url",
+      "domain_length_group": "normal_domain",
+      "digit_group": "many_digits",
+      "special_char_group": "normal_special_chars",
+      "subdomain_group": "many_subdomains",
+      "ip_group": "no_ip",
+      "obfuscation_group": "no_obfuscation"
+    },
+    {
+      "URL": "http://www.financialmarket.org",
+      "URLLength": 29,
+      "DomainLength": 23,
+      "NoOfDegitsInURL": 0,
+      "NoOfOtherSpecialCharsInURL": 1,
+      "label": "phishing",
+      "url_length_group": "normal_url",
+      "domain_length_group": "normal_domain",
+      "digit_group": "normal_digits",
+      "special_char_group": "normal_special_chars",
+      "subdomain_group": "many_subdomains",
+      "ip_group": "no_ip",
+      "obfuscation_group": "no_obfuscation"
+    },
+    {
+      "URL": "https://www.q99fm.com",
+      "URLLength": 20,
+      "DomainLength": 13,
+      "NoOfDegitsInURL": 2,
+      "NoOfOtherSpecialCharsInURL": 1,
+      "label": "legitimate",
+      "url_length_group": "normal_url",
+      "domain_length_group": "normal_domain",
+      "digit_group": "many_digits",
+      "special_char_group": "normal_special_chars",
+      "subdomain_group": "many_subdomains",
+      "ip_group": "no_ip",
+      "obfuscation_group": "no_obfuscation"
+    },
+    {
+      "URL": "http://mail.deliverylifesupport.com/public/dxf1nzip9xgt9fo650pcxgzkkqpfvb5y",
+      "URLLength": 75,
+      "DomainLength": 28,
+      "NoOfDegitsInURL": 7,
+      "NoOfOtherSpecialCharsInURL": 4,
+      "label": "phishing",
+      "url_length_group": "long_url",
+      "domain_length_group": "long_domain",
+      "digit_group": "many_digits",
+      "special_char_group": "many_special_chars",
+      "subdomain_group": "many_subdomains",
+      "ip_group": "no_ip",
+      "obfuscation_group": "no_obfuscation"
+    },
+    {
+      "URL": "http://reactbisitetoke.260mb.net/",
+      "URLLength": 32,
+      "DomainLength": 25,
+      "NoOfDegitsInURL": 3,
+      "NoOfOtherSpecialCharsInURL": 2,
+      "label": "phishing",
+      "url_length_group": "normal_url",
+      "domain_length_group": "long_domain",
+      "digit_group": "many_digits",
+      "special_char_group": "normal_special_chars",
+      "subdomain_group": "many_subdomains",
+      "ip_group": "no_ip",
+      "obfuscation_group": "no_obfuscation"
+    }
+  ]
+}
